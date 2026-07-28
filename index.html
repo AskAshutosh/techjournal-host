@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stack Wire — A Directory of Engineering Blogs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #E4E7E1;
+    --paper-deep: #D9DCD3;
+    --ink: #171B18;
+    --ink-soft: #4B524C;
+    --rule: #B8BDAF;
+    --signal: #B5432B;
+    --signal-deep: #8F3320;
+    --teal: #2E5A52;
+    --card-bg: #EFF1EA;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* subtle paper grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    opacity:0.05;
+    background-image: radial-gradient(circle, #000 1px, transparent 1px);
+    background-size: 3px 3px;
+    z-index: 0;
+  }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  /* ---------- MASTHEAD ---------- */
+  header.masthead{
+    border-bottom: 4px double var(--ink);
+    padding: 28px 0 14px;
+  }
+  .masthead-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size: clamp(40px, 7vw, 76px);
+    letter-spacing:-0.01em;
+    margin:0;
+    line-height:0.95;
+    text-align:center;
+  }
+  h1.title .amp{ color:var(--signal); font-style:italic; font-weight:500;}
+  .subhead{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.05em;
+    color:var(--ink-soft);
+    margin:10px 0 0;
+    text-transform:uppercase;
+  }
+
+  /* ---------- CONTROLS ---------- */
+  .controls{
+    display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+    padding:22px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .search-box{
+    flex: 1 1 260px;
+    position:relative;
+  }
+  .search-box::before{
+    content:"FREQ ›";
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-soft); letter-spacing:0.04em;
+    pointer-events:none;
+  }
+  #searchInput{
+    width:100%;
+    padding:12px 14px 12px 70px;
+    background:var(--card-bg);
+    border:1px solid var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--ink);
+    outline:none;
+  }
+  #searchInput:focus{ border-color:var(--signal); box-shadow: 0 0 0 2px rgba(181,67,43,0.15);}
+  #searchInput::placeholder{ color: var(--ink-soft); opacity:0.7;}
+
+  .filters{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.04em; text-transform:uppercase;
+    padding:9px 13px;
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover{ background: var(--ink); color: var(--paper); }
+  .chip.active{ background:var(--signal); border-color:var(--signal); color:#fff; }
+
+  .count-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-soft); letter-spacing:0.04em;
+    padding:14px 0 6px;
+    text-transform:uppercase;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.category{ padding-top:34px; }
+  .cat-header{
+    display:flex; align-items:baseline; gap:12px;
+    margin-bottom:16px;
+  }
+  .cat-header h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0;
+  }
+  .cat-header .line{
+    flex:1; height:1px; background:var(--rule);
+  }
+  .cat-header .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; color:var(--teal); letter-spacing:0.05em;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap:14px;
+    padding-bottom:10px;
+  }
+
+  /* ---------- DISPATCH CARD ---------- */
+  a.card{
+    position:relative;
+    display:flex; flex-direction:column; gap:10px;
+    background:var(--card-bg);
+    border:1px solid var(--ink);
+    padding:16px 16px 14px;
+    text-decoration:none;
+    color:var(--ink);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  a.card::after{
+    content:"";
+    position:absolute; top:8px; right:8px;
+    width:6px; height:6px; border-radius:50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 3px rgba(46,90,82,0.15);
+  }
+  a.card:hover{
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+    border-color: var(--signal);
+  }
+  a.card:hover::after{ background: var(--signal); box-shadow: 0 0 0 3px rgba(181,67,43,0.18);}
+
+  .card-top{ display:flex; align-items:center; gap:12px; }
+  .logo-holder{
+    width:38px; height:38px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .logo-holder img{
+    width:100%; height:100%; object-fit:contain;
+    filter: grayscale(1) opacity(0.72);
+    transition: filter 0.16s ease;
+  }
+  a.card:hover .logo-holder img{ filter:none; }
+
+  .card-name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:16.5px;
+    line-height:1.15;
+  }
+  .card-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    border-top: 1px dashed var(--rule);
+    padding-top:8px;
+    display:flex; justify-content:space-between;
+  }
+
+  .no-results{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    padding:40px 0;
+    text-align:center;
+    display:none;
+  }
+
+  footer{
+    margin-top:50px;
+    border-top:4px double var(--ink);
+    padding:20px 0 40px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    letter-spacing:0.03em;
+  }
+
+  @media (max-width:560px){
+    .masthead-top{ flex-direction:column; gap:4px; align-items:flex-start;}
+    .controls{ flex-direction:column; align-items:stretch; }
+  }
+
+  :focus-visible{ outline: 2px solid var(--signal); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span id="issueDate"></span>
+      <span>Vol. I — No. 1</span>
+      <span>All Signals Nominal</span>
+    </div>
+    <h1 class="title">The Stack <span class="amp">Wire</span></h1>
+    <p class="subhead">Dispatches straight from the engineering desks of the companies that build the internet</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Search a company…" autocomplete="off">
+    </div>
+    <div class="filters" id="filterChips"></div>
+  </div>
+
+  <div class="count-line" id="countLine"></div>
+
+  <div id="categoriesContainer"></div>
+  <p class="no-results" id="noResults">— No frequency matches that search —</p>
+
+  <footer>
+    <span>Tune in responsibly.</span>
+    <span id="companyCount"></span>
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  { name:"Netflix", url:"https://netflixtechblog.com/", slug:"netflix", cat:"Streaming & Media" },
+  { name:"Spotify", url:"https://engineering.atspotify.com/", slug:"spotify", cat:"Streaming & Media" },
+
+  { name:"Amazon Web Services", url:"https://aws.amazon.com/blogs/aws/", slug:"amazonaws", cat:"Cloud & Infrastructure" },
+  { name:"Cloudflare", url:"https://blog.cloudflare.com/", slug:"cloudflare", cat:"Cloud & Infrastructure" },
+  { name:"Microsoft", url:"https://devblogs.microsoft.com/", slug:"microsoft", cat:"Cloud & Infrastructure" },
+  { name:"Google", url:"https://developers.googleblog.com/", slug:"google", cat:"Cloud & Infrastructure" },
+
+  { name:"Meta", url:"https://engineering.fb.com/", slug:"meta", cat:"Social & Community" },
+  { name:"LinkedIn", url:"https://engineering.linkedin.com/blog", slug:"linkedin", cat:"Social & Community" },
+  { name:"Pinterest", url:"https://medium.com/pinterest-engineering", slug:"pinterest", cat:"Social & Community" },
+  { name:"Discord", url:"https://discord.com/category/engineering", slug:"discord", cat:"Social & Community" },
+  { name:"Reddit", url:"https://www.reddit.com/r/RedditEng/", slug:"reddit", cat:"Social & Community" },
+
+  { name:"Stripe", url:"https://stripe.com/blog/engineering", slug:"stripe", cat:"Commerce & Fintech" },
+  { name:"Shopify", url:"https://shopify.engineering/", slug:"shopify", cat:"Commerce & Fintech" },
+  { name:"Airbnb", url:"https://medium.com/airbnb-engineering", slug:"airbnb", cat:"Commerce & Fintech" },
+  { name:"Uber", url:"https://www.uber.com/blog/engineering/", slug:"uber", cat:"Commerce & Fintech" },
+  { name:"DoorDash", url:"https://doordash.engineering/", slug:"doordash", cat:"Commerce & Fintech" },
+  { name:"Etsy", url:"https://www.etsy.com/codeascraft/", slug:"etsy", cat:"Commerce & Fintech" },
+
+  { name:"GitHub", url:"https://github.blog/engineering/", slug:"github", cat:"Developer Tools" },
+  { name:"Slack", url:"https://slack.engineering/", slug:"slack", cat:"Developer Tools" },
+  { name:"Dropbox", url:"https://dropbox.tech/", slug:"dropbox", cat:"Developer Tools" },
+  { name:"Atlassian", url:"https://www.atlassian.com/engineering", slug:"atlassian", cat:"Developer Tools" },
+  { name:"Figma", url:"https://www.figma.com/blog/engineering/", slug:"figma", cat:"Developer Tools" },
+];
+
+const CATEGORY_ORDER = [
+  "Streaming & Media",
+  "Cloud & Infrastructure",
+  "Social & Community",
+  "Commerce & Fintech",
+  "Developer Tools"
+];
+
+const container = document.getElementById('categoriesContainer');
+const chipsBox = document.getElementById('filterChips');
+const searchInput = document.getElementById('searchInput');
+const noResults = document.getElementById('noResults');
+const countLine = document.getElementById('countLine');
+
+document.getElementById('companyCount').textContent = DATA.length + ' engineering desks on file';
+document.getElementById('issueDate').textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+let activeCategory = 'All';
+
+function makeChip(label){
+  const btn = document.createElement('button');
+  btn.className = 'chip' + (label === activeCategory ? ' active' : '');
+  btn.textContent = label;
+  btn.addEventListener('click', () => {
+    activeCategory = label;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+  return btn;
+}
+
+chipsBox.appendChild(makeChip('All'));
+CATEGORY_ORDER.forEach(cat => chipsBox.appendChild(makeChip(cat)));
+
+function iconUrl(slug){
+  return `https://cdn.simpleicons.org/${slug}/171B18`;
+}
+
+function render(){
+  const query = searchInput.value.trim().toLowerCase();
+  container.innerHTML = '';
+  let visibleTotal = 0;
+
+  CATEGORY_ORDER.forEach(cat => {
+    if (activeCategory !== 'All' && activeCategory !== cat) return;
+
+    const items = DATA.filter(d => d.cat === cat && d.name.toLowerCase().includes(query));
+    if (items.length === 0) return;
+
+    visibleTotal += items.length;
+
+    const section = document.createElement('section');
+    section.className = 'category';
+
+    const catHeader = document.createElement('div');
+    catHeader.className = 'cat-header';
+    catHeader.innerHTML = `<h2>${cat}</h2><div class="line"></div><span class="tag">${items.length} SOURCE${items.length===1?'':'S'}</span>`;
+    section.appendChild(catHeader);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+
+    items.forEach(item => {
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = item.url;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="logo-holder">
+            <img src="${iconUrl(item.slug)}" alt="${item.name} logo" loading="lazy"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'font-family:IBM Plex Mono, monospace; font-weight:600; font-size:15px;\\'>${item.name.slice(0,2).toUpperCase()}</span>'">
+          </div>
+          <div class="card-name">${item.name}</div>
+        </div>
+        <div class="card-meta">
+          <span>ENG BLOG</span>
+          <span>OPEN →</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+
+  noResults.style.display = visibleTotal === 0 ? 'block' : 'none';
+  countLine.textContent = query
+    ? `${visibleTotal} match${visibleTotal===1?'':'es'} for "${query}"`
+    : `Tuned in — ${visibleTotal} of ${DATA.length} feeds showing`;
+}
+
+searchInput.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
