@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Stack Wire — A Directory of Engineering Blogs</title>
+<title>Tech Journal — A Directory of Engineering Blogs</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +69,6 @@
     line-height:0.95;
     text-align:center;
   }
-  h1.title .amp{ color:var(--signal); font-style:italic; font-weight:500;}
   .subhead{
     text-align:center;
     font-family:'IBM Plex Mono', monospace;
@@ -189,6 +193,11 @@
     transition: filter 0.16s ease;
   }
   a.card:hover .logo-holder img{ filter:none; }
+  .logo-fallback{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:15px;
+  }
 
   .card-name{
     font-family:'Fraunces', serif;
@@ -244,7 +253,7 @@
       <span>Vol. I — No. 1</span>
       <span>All Signals Nominal</span>
     </div>
-    <h1 class="title">The Stack <span class="amp">Wire</span></h1>
+    <h1 class="title">Tech Journal</h1>
     <p class="subhead">Dispatches straight from the engineering desks of the companies that build the internet</p>
   </header>
 
@@ -267,34 +276,42 @@
 </div>
 
 <script>
+/*
+  Logo sourcing (tried in this order for each company):
+  1. logos/<slug>.svg      self-hosted file in this repo
+  2. Simple Icons CDN      same slug, if the local file is missing
+  3. Google favicon service using the company's domain
+  4. the company's initials
+  To add a company, drop logos/<slug>.svg next to index.html and add an entry below.
+*/
 const DATA = [
-  { name:"Netflix", url:"https://netflixtechblog.com/", slug:"netflix", cat:"Streaming & Media" },
-  { name:"Spotify", url:"https://engineering.atspotify.com/", slug:"spotify", cat:"Streaming & Media" },
-  { name:"Hotstar", url:"https://blog.hotstar.com/", slug:"hotstar", cat:"Streaming & Media"},
+  { name:"Netflix", url:"https://netflixtechblog.com/", slug:"netflix", domain:"netflix.com", cat:"Streaming & Media" },
+  { name:"Spotify", url:"https://engineering.atspotify.com/", slug:"spotify", domain:"spotify.com", cat:"Streaming & Media" },
+  { name:"JioHotstar", url:"https://blog.hotstar.com/", slug:"hotstar", domain:"hotstar.com", cat:"Streaming & Media" },
 
-  { name:"Amazon Web Services", url:"https://aws.amazon.com/blogs/aws/", slug:"amazonaws", cat:"Cloud & Infrastructure" },
-  { name:"Cloudflare", url:"https://blog.cloudflare.com/", slug:"cloudflare", cat:"Cloud & Infrastructure" },
-  { name:"Microsoft", url:"https://devblogs.microsoft.com/", slug:"microsoft", cat:"Cloud & Infrastructure" },
-  { name:"Google", url:"https://developers.googleblog.com/", slug:"google", cat:"Cloud & Infrastructure" },
+  { name:"Amazon Web Services", url:"https://aws.amazon.com/blogs/aws/", slug:"amazonaws", domain:"aws.amazon.com", cat:"Cloud & Infrastructure" },
+  { name:"Cloudflare", url:"https://blog.cloudflare.com/", slug:"cloudflare", domain:"cloudflare.com", cat:"Cloud & Infrastructure" },
+  { name:"Microsoft", url:"https://devblogs.microsoft.com/", slug:"microsoft", domain:"microsoft.com", cat:"Cloud & Infrastructure" },
+  { name:"Google", url:"https://developers.googleblog.com/", slug:"google", domain:"google.com", cat:"Cloud & Infrastructure" },
 
-  { name:"Meta", url:"https://engineering.fb.com/", slug:"meta", cat:"Social & Community" },
-  { name:"LinkedIn", url:"https://engineering.linkedin.com/blog", slug:"linkedin", cat:"Social & Community" },
-  { name:"Pinterest", url:"https://medium.com/pinterest-engineering", slug:"pinterest", cat:"Social & Community" },
-  { name:"Discord", url:"https://discord.com/category/engineering", slug:"discord", cat:"Social & Community" },
-  { name:"Reddit", url:"https://www.reddit.com/r/RedditEng/", slug:"reddit", cat:"Social & Community" },
+  { name:"Meta", url:"https://engineering.fb.com/", slug:"meta", domain:"meta.com", cat:"Social & Community" },
+  { name:"LinkedIn", url:"https://engineering.linkedin.com/blog", slug:"linkedin", domain:"linkedin.com", cat:"Social & Community" },
+  { name:"Pinterest", url:"https://medium.com/pinterest-engineering", slug:"pinterest", domain:"pinterest.com", cat:"Social & Community" },
+  { name:"Discord", url:"https://discord.com/category/engineering", slug:"discord", domain:"discord.com", cat:"Social & Community" },
+  { name:"Reddit", url:"https://www.reddit.com/r/RedditEng/", slug:"reddit", domain:"reddit.com", cat:"Social & Community" },
 
-  { name:"Stripe", url:"https://stripe.com/blog/engineering", slug:"stripe", cat:"Commerce & Fintech" },
-  { name:"Shopify", url:"https://shopify.engineering/", slug:"shopify", cat:"Commerce & Fintech" },
-  { name:"Airbnb", url:"https://medium.com/airbnb-engineering", slug:"airbnb", cat:"Commerce & Fintech" },
-  { name:"Uber", url:"https://www.uber.com/blog/engineering/", slug:"uber", cat:"Commerce & Fintech" },
-  { name:"DoorDash", url:"https://doordash.engineering/", slug:"doordash", cat:"Commerce & Fintech" },
-  { name:"Etsy", url:"https://www.etsy.com/codeascraft/", slug:"etsy", cat:"Commerce & Fintech" },
+  { name:"Stripe", url:"https://stripe.com/blog/engineering", slug:"stripe", domain:"stripe.com", cat:"Commerce & Fintech" },
+  { name:"Shopify", url:"https://shopify.engineering/", slug:"shopify", domain:"shopify.com", cat:"Commerce & Fintech" },
+  { name:"Airbnb", url:"https://medium.com/airbnb-engineering", slug:"airbnb", domain:"airbnb.com", cat:"Commerce & Fintech" },
+  { name:"Uber", url:"https://www.uber.com/blog/engineering/", slug:"uber", domain:"uber.com", cat:"Commerce & Fintech" },
+  { name:"DoorDash", url:"https://doordash.engineering/", slug:"doordash", domain:"doordash.com", cat:"Commerce & Fintech" },
+  { name:"Etsy", url:"https://www.etsy.com/codeascraft/", slug:"etsy", domain:"etsy.com", cat:"Commerce & Fintech" },
 
-  { name:"GitHub", url:"https://github.blog/engineering/", slug:"github", cat:"Developer Tools" },
-  { name:"Slack", url:"https://slack.engineering/", slug:"slack", cat:"Developer Tools" },
-  { name:"Dropbox", url:"https://dropbox.tech/", slug:"dropbox", cat:"Developer Tools" },
-  { name:"Atlassian", url:"https://www.atlassian.com/engineering", slug:"atlassian", cat:"Developer Tools" },
-  { name:"Figma", url:"https://www.figma.com/blog/engineering/", slug:"figma", cat:"Developer Tools" },
+  { name:"GitHub", url:"https://github.blog/engineering/", slug:"github", domain:"github.com", cat:"Developer Tools" },
+  { name:"Slack", url:"https://slack.engineering/", slug:"slack", domain:"slack.com", cat:"Developer Tools" },
+  { name:"Dropbox", url:"https://dropbox.tech/", slug:"dropbox", domain:"dropbox.com", cat:"Developer Tools" },
+  { name:"Atlassian", url:"https://www.atlassian.com/engineering", slug:"atlassian", domain:"atlassian.com", cat:"Developer Tools" },
+  { name:"Figma", url:"https://www.figma.com/blog/engineering/", slug:"figma", domain:"figma.com", cat:"Developer Tools" },
 ];
 
 const CATEGORY_ORDER = [
@@ -332,8 +349,48 @@ function makeChip(label){
 chipsBox.appendChild(makeChip('All'));
 CATEGORY_ORDER.forEach(cat => chipsBox.appendChild(makeChip(cat)));
 
-function iconUrl(slug){
+function localLogoUrl(slug){
+  return `logos/${slug}.svg`;
+}
+function simpleIconUrl(slug){
   return `https://cdn.simpleicons.org/${slug}/171B18`;
+}
+function faviconUrl(domain){
+  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+}
+
+// Ordered list of logo URLs to try: self-hosted file, then CDN, then favicon.
+function logoSources(item){
+  return [
+    localLogoUrl(item.slug),
+    simpleIconUrl(item.slug),
+    faviconUrl(item.domain)
+  ];
+}
+
+// Loads the first working logo; falls back to the company's initials.
+function attachLogo(holder, item){
+  const sources = logoSources(item);
+  let i = 0;
+  const img = document.createElement('img');
+  img.alt = item.name + ' logo';
+  img.loading = 'lazy';
+
+  img.addEventListener('error', () => {
+    i += 1;
+    if (i < sources.length) {
+      img.src = sources[i];
+    } else {
+      holder.innerHTML = '';
+      const span = document.createElement('span');
+      span.className = 'logo-fallback';
+      span.textContent = item.name.slice(0, 2).toUpperCase();
+      holder.appendChild(span);
+    }
+  });
+
+  img.src = sources[0];
+  holder.appendChild(img);
 }
 
 function render(){
@@ -368,10 +425,7 @@ function render(){
       card.rel = 'noopener noreferrer';
       card.innerHTML = `
         <div class="card-top">
-          <div class="logo-holder">
-            <img src="${iconUrl(item.slug)}" alt="${item.name} logo" loading="lazy"
-                 onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'font-family:IBM Plex Mono, monospace; font-weight:600; font-size:15px;\\'>${item.name.slice(0,2).toUpperCase()}</span>'">
-          </div>
+          <div class="logo-holder"></div>
           <div class="card-name">${item.name}</div>
         </div>
         <div class="card-meta">
@@ -379,6 +433,7 @@ function render(){
           <span>OPEN →</span>
         </div>
       `;
+      attachLogo(card.querySelector('.logo-holder'), item);
       grid.appendChild(card);
     });
 
